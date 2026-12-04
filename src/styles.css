@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
+  --color-ink: #0c0d10;
+  --color-panel: #14161c;
+  --color-raised: #1e2129;
+  --color-line: #31363f;
+  --color-bone: #f3eee6;
+  --color-mute: #9a9288;
+  --color-copper: #e09a4e;
+  --color-copper-ink: #2a1c0e;
+  --radius-panel: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+  input, select, textarea { font: inherit; color: inherit; }
+  ::selection { background: var(--color-copper); color: var(--color-ink); }
+  input[type="range"] { accent-color: var(--color-copper); }
+}
+
+.stage-well {
+  background:
+    radial-gradient(120% 90% at 50% 120%, color-mix(in oklab, var(--color-copper) 28%, transparent), transparent 58%),
+    var(--color-panel);
+}
+
+.step-grid {
+  touch-action: pan-y;
+}
+
+.pad-key {
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+.pad-key[data-hot="true"] {
+  transform: translateY(1px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
